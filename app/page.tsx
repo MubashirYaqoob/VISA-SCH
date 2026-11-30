@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { UploadZone } from "@/components/UploadZone";
 import { ProgressSteps, STEPS, type StepId, type StepState } from "@/components/ProgressSteps";
 import { Report, type CommunityHit } from "@/components/Report";
@@ -123,80 +123,177 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-      <header className="mb-8 text-center">
-        <p className="font-urdu text-4xl leading-[1.9] text-brand" dir="rtl">
-          ویزا سچ
-        </p>
-        <h1 className="text-3xl font-extrabold tracking-tight">Visa Sach</h1>
-        <p className="mt-2 text-neutral-600">
-          Baahar naukri ka offer mila? Paise dene se pehle apne documents check karein.
-        </p>
-      </header>
-
-      {phase === "upload" && (
-        <div className="space-y-5">
-          <UploadZone files={files} onChange={setFiles} />
-
-          <label className="flex items-start gap-3 rounded-xl bg-white p-4 text-sm shadow-sm">
-            <input
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-[#0f6b4f]"
-            />
-            <span>
-              Main samajhta/samajhti hoon ke documents jaanch ke liye Google Gemini ko bheje jayenge aur{" "}
-              <b>save nahi honge</b>. Maine apna <b>passport aur CNIC number chhupa diya</b> hai.
+    <div className="flex min-h-full flex-1 flex-col">
+      {/* Nav */}
+      <nav className="sticky top-0 z-20 border-b border-black/5 bg-background/80 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+          <button onClick={reset} className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-lg text-white">✓</span>
+            <span className="text-lg font-extrabold tracking-tight">Visa Sach</span>
+            <span className="font-urdu hidden text-lg leading-[1.6] text-brand sm:inline" dir="rtl">
+              ویزا سچ
             </span>
-          </label>
-
-          {error && <p className="rounded-xl bg-danger-soft p-3 text-sm text-danger">⚠️ {error}</p>}
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <button
-              disabled={!files.length || !consent}
-              onClick={() => run(files)}
-              className="flex-1 rounded-full bg-brand px-6 py-3 text-lg font-bold text-white shadow disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              🔍 Jaanch karein
-            </button>
-            <button
-              onClick={runDemo}
-              className="rounded-full border border-brand bg-white px-6 py-3 font-semibold text-brand"
-            >
-              ▶ Demo documents try karein
-            </button>
-          </div>
-
-          <ul className="grid gap-3 pt-4 text-sm sm:grid-cols-3">
-            {[
-              ["🧾", "Documents ka aapas mein farq", "Company, tankhwah, job — sab milata hai"],
-              ["🌐", "Online tasdeeq", "Google Search se company aur agent check"],
-              ["🗣️", "Asaan Urdu", "Faisla parh bhi sakte hain, sun bhi sakte hain"],
-            ].map(([i, t, s]) => (
-              <li key={t} className="rounded-xl bg-white p-4 shadow-sm">
-                <p className="text-2xl">{i}</p>
-                <p className="mt-1 font-semibold">{t}</p>
-                <p className="text-neutral-500">{s}</p>
-              </li>
-            ))}
-          </ul>
+          </button>
+          <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+            Powered by Gemini
+          </span>
         </div>
-      )}
+      </nav>
 
-      {phase === "working" && <ProgressSteps state={steps} />}
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
+        {phase === "upload" && (
+          <>
+            {/* Hero */}
+            <section className="grid items-start gap-10 lg:grid-cols-[1.05fr_1fr]">
+              <div className="pt-4 lg:pt-10">
+                <p className="text-sm font-bold uppercase tracking-[0.2em] text-brand">Baahar naukri ka offer mila?</p>
+                <h1 className="mt-4 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+                  Paise dene se pehle,
+                  <br />
+                  <span className="bg-gradient-to-r from-brand to-[#1f9d72] bg-clip-text text-transparent">sach jaanein.</span>
+                </h1>
+                <p className="mt-6 max-w-lg text-lg leading-relaxed text-neutral-600">
+                  Visa, offer letter, contract aur agent ki chat ki photo lein. Gemini sab documents milata hai, company
+                  online check karta hai, aur asaan Urdu mein batata hai ke khatra kitna hai.
+                </p>
+                <ul className="mt-8 grid max-w-lg grid-cols-3 gap-2 sm:gap-3">
+                  {[
+                    ["~30 sec", "mein faisla"],
+                    ["0", "documents save"],
+                    ["🔊", "Urdu mein sunein"],
+                  ].map(([a, b]) => (
+                    <li key={b} className="rounded-2xl border border-black/5 bg-white px-3 py-3 shadow-sm sm:px-4">
+                      <p className="text-xl font-extrabold text-foreground">{a}</p>
+                      <p className="text-xs text-neutral-500 sm:text-sm">{b}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-      {phase === "report" && result && (
-        <Report
-          verdict={result.verdict}
-          extraction={result.extraction}
-          verify={result.verify}
-          community={result.community}
-          flags={result.flags ?? []}
-          onReset={reset}
-        />
-      )}
-    </main>
+              {/* Upload card */}
+              <div className="rounded-3xl border border-black/5 bg-white p-6 shadow-[0_20px_60px_-20px_rgba(15,107,79,0.25)]">
+                <UploadZone files={files} onChange={setFiles} />
+
+                <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl bg-background p-4 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#0f6b4f]"
+                  />
+                  <span className="text-neutral-700">
+                    Documents jaanch ke liye Google Gemini ko jayenge aur <b>save nahi honge</b>. Maine{" "}
+                    <b>passport / CNIC number chhupa diya</b> hai.
+                  </span>
+                </label>
+
+                {error && <p className="mt-4 rounded-2xl bg-danger-soft p-3 text-sm text-danger">⚠️ {error}</p>}
+
+                <button
+                  disabled={!files.length || !consent}
+                  onClick={() => run(files)}
+                  className="mt-4 w-full rounded-2xl bg-brand px-6 py-4 text-lg font-bold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+                >
+                  🔍 Jaanch karein
+                </button>
+                <div className="my-4 flex items-center gap-3 text-xs text-neutral-400">
+                  <span className="h-px flex-1 bg-neutral-200" /> ya <span className="h-px flex-1 bg-neutral-200" />
+                </div>
+                <button
+                  onClick={runDemo}
+                  className="w-full rounded-2xl border border-brand/30 bg-brand-soft px-6 py-3 font-semibold text-brand transition hover:border-brand"
+                >
+                  ▶ Demo documents try karein
+                </button>
+              </div>
+            </section>
+
+            {/* How it works */}
+            <section className="mt-20">
+              <p className="text-center text-sm font-bold uppercase tracking-[0.2em] text-brand">Kaise kaam karta hai</p>
+              <ol className="mt-8 grid gap-5 md:grid-cols-3">
+                {[
+                  ["📸", "1. Photo lein", "Visa, offer letter, contract, receipt ya agent ki WhatsApp chat — 5 documents tak."],
+                  ["🧠", "2. Gemini jaanch karta hai", "Documents ka aapas mein farq, jaali nishaan, agent ka pressure, aur Google Search se company check."],
+                  ["🗣️", "3. Urdu mein faisla", "Khatre ka score, sab se bare khatre saboot ke saath, aur agle 3 qadam — parhein ya sunein."],
+                ].map(([i, t, s]) => (
+                  <li key={t} className="rounded-3xl border border-black/5 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-2xl">{i}</span>
+                    <p className="mt-4 text-lg font-bold">{t}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-neutral-600">{s}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* Privacy strip */}
+            <section className="mt-10 flex flex-col items-start gap-4 rounded-3xl bg-foreground p-8 text-white md:flex-row md:items-center">
+              <span className="text-3xl">🔒</span>
+              <div className="flex-1">
+                <p className="text-lg font-bold">Aap ke documents kabhi save nahi hote.</p>
+                <p className="mt-1 text-sm text-white/70">
+                  Community ke liye sirf company, agent aur masked phone number jaisi maloomat jaati hai — aap ka naam,
+                  passport ya CNIC kabhi nahi.
+                </p>
+              </div>
+            </section>
+          </>
+        )}
+
+        {phase === "working" && (
+          <section className="mx-auto grid max-w-4xl items-center gap-8 md:grid-cols-[1fr_1.2fr]">
+            <ScanningDocs files={files} />
+            <div>
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-brand">Jaanch ho rahi hai…</p>
+              <ProgressSteps state={steps} />
+            </div>
+          </section>
+        )}
+
+        {phase === "report" && result && (
+          <div className="mx-auto max-w-3xl">
+            <Report
+              verdict={result.verdict}
+              extraction={result.extraction}
+              verify={result.verify}
+              community={result.community}
+              flags={result.flags ?? []}
+              onReset={reset}
+            />
+          </div>
+        )}
+      </main>
+
+      <footer className="border-t border-black/5 py-6 text-center text-xs text-neutral-400">
+        Visa Sach · Built with Gemini at an MLH hackathon · Sirf khatre ke nishaan, qanooni faisla nahi
+      </footer>
+    </div>
+  );
+}
+
+// Stacked thumbnails of the uploaded documents with a scan line sweeping over them.
+function ScanningDocs({ files }: { files: File[] }) {
+  const urls = useMemo(() => files.slice(0, 3).map((f) => (f.type.startsWith("image/") ? URL.createObjectURL(f) : "")), [files]);
+  useEffect(() => () => urls.forEach((u) => u && URL.revokeObjectURL(u)), [urls]);
+  return (
+    <div className="relative mx-auto h-80 w-60">
+      {urls.map((u, i) => (
+        <div
+          key={i}
+          className="absolute inset-0 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl"
+          style={{ transform: `rotate(${(i - (urls.length - 1) / 2) * 6}deg) translateX(${(i - 1) * 14}px)` }}
+        >
+          {u ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={u} alt="" className="h-full w-full object-cover object-top" />
+          ) : (
+            <div className="flex h-full items-center justify-center text-5xl">📄</div>
+          )}
+        </div>
+      ))}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+        <div className="scan-line absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-brand/30 to-transparent" />
+      </div>
+    </div>
   );
 }
