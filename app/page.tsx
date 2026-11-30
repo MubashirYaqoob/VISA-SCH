@@ -38,7 +38,10 @@ export default function Home() {
       for (const f of await Promise.all(input.map((f) => compressImage(f)))) form.append("files", f);
       const res = await fetch("/api/extract", { method: "POST", body: form });
       const extraction = await res.json();
-      if (!res.ok) throw new Error(extraction.error || "Documents parhne mein masla hua");
+      if (!res.ok) {
+        const detail = typeof extraction.details === "string" ? ` — ${extraction.details.slice(0, 160)}` : "";
+        throw new Error((extraction.error || "Documents parhne mein masla hua") + detail);
+      }
       mark("extract", "done");
 
       // 2. Rules
