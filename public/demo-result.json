@@ -1,0 +1,237 @@
+{
+ "extraction": {
+  "documents": [
+   {
+    "image_index": 0,
+    "doc_type": "offer_letter",
+    "company_name": "ZARQA-SAHRA TRADING L.L.C",
+    "job_title": "HEAVY DRIVER",
+    "salary": {
+     "amount": 2500,
+     "currency": "AED",
+     "period": "monthly"
+    },
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "emails": [
+     "hr.zarqasahra.dxb@gmail.com"
+    ],
+    "phones": [
+     "+971 55 000 1234"
+    ],
+    "websites": [],
+    "agent_name": "QUICKFLY OVERSEAS",
+    "license_no": null,
+    "visa_or_ref_no_present": false,
+    "amount_paid_or_demanded": null,
+    "visual_flags": [
+     "spelling error: EMPLYMENT",
+     "free email domain on official letterhead (gmail.com)",
+     "missing stamp"
+    ],
+    "chat_flags": [],
+    "unfair_terms": [],
+    "summary": "Job offer letter from Zarqa-Sahra Trading L.L.C for Heavy Driver in Dubai with misspelled heading and gmail address."
+   },
+   {
+    "image_index": 1,
+    "doc_type": "contract",
+    "company_name": "Zarqa-Sehra Construction Co.",
+    "job_title": "Site Engineer",
+    "salary": {
+     "amount": 1500,
+     "currency": "AED",
+     "period": "monthly"
+    },
+    "country": "U.A.E",
+    "city": "Sharjah",
+    "emails": [],
+    "phones": [],
+    "websites": [],
+    "agent_name": "Quickfly Overseas Employment Promoter",
+    "license_no": null,
+    "visa_or_ref_no_present": false,
+    "amount_paid_or_demanded": null,
+    "visual_flags": [],
+    "chat_flags": [],
+    "unfair_terms": [
+     "12 hours per day working hours",
+     "No overtime pay",
+     "Worker pays all visa, ticket and medical charges in advance",
+     "Employer retains passport for safe custody"
+    ],
+    "summary": "Employment contract for Site Engineer containing unfair terms including 12-hour workdays, worker-paid visa fees, and passport retention."
+   },
+   {
+    "image_index": 2,
+    "doc_type": "chat",
+    "company_name": null,
+    "job_title": "driver",
+    "salary": null,
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "emails": [],
+    "phones": [
+     "0300-1234567"
+    ],
+    "websites": [],
+    "agent_name": "Quickfly Overseas Agent / Imran Ali",
+    "license_no": null,
+    "visa_or_ref_no_present": false,
+    "amount_paid_or_demanded": {
+     "amount": 600000,
+     "currency": "PKR",
+     "method": "JazzCash"
+    },
+    "visual_flags": [],
+    "chat_flags": [
+     "urgency ('Sirf 2 seats baqi hain')",
+     "advance payment demanded in full",
+     "100% guaranteed visa claimed",
+     "payment requested to personal JazzCash account",
+     "no physical office address provided"
+    ],
+    "unfair_terms": [],
+    "summary": "WhatsApp chat screenshot with an agent demanding 6 lakh advance via JazzCash with pressure tactics and guaranteed visa claims."
+   }
+  ],
+  "model": "gemini-3.5-flash"
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "ZARQA-SAHRA TRADING L.L.C",
+    "kind": "company",
+    "found_online": false,
+    "fraud_reports_found": false,
+    "note": "No exact match for 'ZARQA-SAHRA TRADING L.L.C' was found in UAE trade registries or with an official website; several similar names exist, but none are an exact match in the specified country."
+   },
+   {
+    "name": "Zarqa-Sehra Construction Co.",
+    "kind": "company",
+    "found_online": false,
+    "fraud_reports_found": false,
+    "note": "No exact match for 'Zarqa-Sehra Construction Co.' was found in UAE trade registries or with an official website; a similar company, 'Sahara Engineering Steel Construction Co. LLC', was found with an expired license."
+   },
+   {
+    "name": "QUICKFLY OVERSEAS",
+    "kind": "agent",
+    "found_online": false,
+    "fraud_reports_found": false,
+    "note": "No official OEP license listing for 'QUICKFLY OVERSEAS' was found on the Bureau of Emigration & Overseas Employment (BE&OE) website or in credible Pakistani directories."
+   },
+   {
+    "name": "Quickfly Overseas Agent / Imran Ali",
+    "kind": "agent",
+    "found_online": false,
+    "fraud_reports_found": false,
+    "note": "No official OEP license listing for 'Quickfly Overseas Agent' or 'Imran Ali' associated with such an agency was found on the Bureau of Emigration & Overseas Employment (BE&OE) website."
+   }
+  ],
+  "sources": [
+   {
+    "title": "zarqalimited.com",
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHybYlPpCWOSDwS62CUdDcO_dtA386-4TYxjN7W0B9wE0BFIQvzx-a7MJA4d83YYHonHsk4AFffyMbUHsRRs0kwWOeN_os2fDv8HmynLjdzRBmKqLo="
+   },
+   {
+    "title": "alsahraa.ae",
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFrHu226Uw7TWu6HxVAGii_53OpJLG80EBX3lMVGPvojpA7dEMSp01kzqTsMMro5q37cZK6EKWaZrFLAqqSfdKxhkRgZUM03WKcs00HjO4uQfxd4w=="
+   },
+   {
+    "title": "alzarqaagroup.com",
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4GNZGjQokDM-3KOOqwwFZn8HSdhBTaQyqKbSAEJCeJ1C4MKcK-slujjdxIqmErPQSIZV1GjMvDkleFxvsvLfm81LWXTQ1BV46FaTA2K0RESdInPulSts4HTWt_O27YiRhUWD0wElq6OklrBycD4S85VQTRnUD7NTtC7ObU1xsoORaD5xdlkDh6vWoCXbOf2cKAQ=="
+   },
+   {
+    "title": "sahraaljazeerah.com",
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEwwnExdA2M_bAx_8NqMnkzr2h0ifdsna0dZ0Y8dXE9B2nsWcUmnYhlTNunIKPk1wIqhkwfZNYERFh2C8NHNzQW2ZNWRwbHNTkZLnKwKfhK18Qj3urpxHaHbHKM6RlTvk="
+   },
+   {
+    "title": "aiwa.ae",
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENuhBwmL-Ej9NJ84jyotu4QwLifWw4uk9jgicbB1N4n9mB3_0UX1T4o6WIlgEgrwz8oPj08AVaYN53PN2ZwBg7M5c6U_SEJubpd2Kvf_O1vHCTje3osiuiBL44EuhNRO_BRfubvE0HlpUL"
+   },
+   {
+    "title": "infotech-global.co.uk",
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoRUoMIBUSgjSYkcONcoexOPzh2NLqg5ZCsgFPGdnQwPAPtKpxZQaTt06cqdcTmM4NZXsIvoY8DPq9g0M8FmdEyxHLVuWxcrkk5yo6DMtYvVLYRsXfP-L_kevYnnsOMMDTZMWCelgx9piVsTkanM-BBUcvkE2yPdl4mCwHgUlERLg0JsWgwu2tJ8g="
+   }
+  ],
+  "available": true
+ },
+ "verdict": {
+  "score_adjustment": 0,
+  "adjustment_reason": "The risk score is already at maximum (100) due to severe red flags including major document mismatches, personal payment demands, fake contact details, and unfair terms.",
+  "red_flags": [
+   {
+    "title_ur": "JazzCash par advance paise maange gaye",
+    "explanation_ur": "Agent ne private JazzCash account par 6 lakh rupaye maange hain aur fast visa ka jhoota dacwa kiya hai. Koi bhi asli agent personal mobile account par paise nahi mangwata.",
+    "evidence": "600000 PKR via JazzCash; 'Sirf 2 seats baqi hain'",
+    "severity": "high"
+   },
+   {
+    "title_ur": "Dastawazat mein salary, naukri aur company bilkul alag hain",
+    "explanation_ur": "Ek kaghaz par Heavy Driver aur 2500 AED salary likhi hai, jabke doosre par Site Engineer aur 1500 AED salary hai. Ye fraud ki bari nishani hai.",
+    "evidence": "ZARQA-SAHRA TRADING L.L.C vs Zarqa-Sehra Construction Co. | HEAVY DRIVER vs Site Engineer | 2500 AED vs 1500 AED",
+    "severity": "high"
+   },
+   {
+    "title_ur": "Agent ka OEP license nahi mil saka",
+    "explanation_ur": "Quickfly Overseas ka koi sarkari license Bureau of Emigration par nahi mila. Bina license ke agent ke sath kam karna khatarnak hai.",
+    "evidence": "No official OEP license listing for 'QUICKFLY OVERSEAS'",
+    "severity": "high"
+   },
+   {
+    "title_ur": "Khatarnak aur ghair-qanooni shartein",
+    "explanation_ur": "Contract mein 12 ghante kaam, bina overtime, passport zabt karne aur tamam ticket/visa ka kharcha worker se lene ki shart rakhi gayi hai.",
+    "evidence": "12 hours per day working hours; No overtime pay; Worker pays all visa, ticket and medical charges in advance; Employer retains passport for safe custody",
+    "severity": "medium"
+   },
+   {
+    "title_ur": "Kaghazat par Gmail aur galat spelling",
+    "explanation_ur": "Official letterhead par free Gmail email address aur spelling ki ghaltiyan hain jo jaali dastawazat mein hoti hain.",
+    "evidence": "hr.zarqasahra.dxb@gmail.com; spelling error: EMPLYMENT",
+    "severity": "medium"
+   }
+  ],
+  "summary_ur": "Is case mein fraud aur dhoke ke bohot ziada khatre ke nishaan milay hain. Kaghazat mein company, naukri, aur tankhwah ek doosre se nahi milti aur agent personal JazzCash par paise maang raha hai. Jab tak sarkari zarraye se tasdeeq na ho, ek rupaya bhi mat dein.",
+  "next_steps_ur": [
+   "Agent ko filhal koi paise ya original passport bilkul na dein.",
+   "Bureau of Emigration & Overseas Employment (beoe.gov.pk) ki website par ja kar agent ka OEP License check karein.",
+   "UAE ki official government visa portal ya embassy se apne visa/offer letter ki tasdeeq karein.",
+   "Agar aap paise de chuke hain toh FIA Cybercrime (reporting.fia.gov.pk) mein dakhil hon aur complaint darj karwein."
+  ],
+  "base_score": 100,
+  "risk_score": 100,
+  "verdict": "HIGH_RISK"
+ },
+ "community": [
+  {
+   "kind": "company",
+   "label": "ZARQA-SAHRA TRADING L.L.C",
+   "check_count": 3,
+   "high_risk_count": 2
+  },
+  {
+   "kind": "company",
+   "label": "Zarqa-Sehra Construction Co.",
+   "check_count": 1,
+   "high_risk_count": 1
+  },
+  {
+   "kind": "agent",
+   "label": "QUICKFLY OVERSEAS",
+   "check_count": 5,
+   "high_risk_count": 4
+  },
+  {
+   "kind": "phone",
+   "label": "+971 ***1234",
+   "check_count": 1,
+   "high_risk_count": 1
+  },
+  {
+   "kind": "phone",
+   "label": "0300-***4567",
+   "check_count": 4,
+   "high_risk_count": 4
+  }
+ ]
+}
