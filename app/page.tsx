@@ -6,7 +6,7 @@ import { ProgressSteps, STEPS, type StepId, type StepState } from "@/components/
 import { Report, type CommunityHit } from "@/components/Report";
 import { compressImage, loadSamples, postJSON } from "@/lib/client";
 import type { Extraction, Verdict, Verify } from "@/lib/schemas";
-import type { RulesResult } from "@/lib/rules";
+import type { RuleFlag, RulesResult } from "@/lib/rules";
 
 type Phase = "upload" | "working" | "report";
 
@@ -23,6 +23,7 @@ export default function Home() {
     verdict: Verdict;
     verify: Verify | null;
     community: CommunityHit[];
+    flags: RuleFlag[];
   } | null>(null);
 
   const mark = (id: StepId, s: StepState) => setSteps((prev) => ({ ...prev, [id]: s }));
@@ -90,7 +91,7 @@ export default function Home() {
         () => {}
       );
 
-      setResult({ extraction, verdict, verify, community });
+      setResult({ extraction, verdict, verify, community, flags: rules.flags });
       setPhase("report");
     } catch (e) {
       // Demo safety net: if Gemini is rate-limited or offline, show the saved demo report.
@@ -192,6 +193,7 @@ export default function Home() {
           extraction={result.extraction}
           verify={result.verify}
           community={result.community}
+          flags={result.flags ?? []}
           onReset={reset}
         />
       )}

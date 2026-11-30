@@ -233,5 +233,61 @@
    "check_count": 4,
    "high_risk_count": 4
   }
+ ],
+ "flags": [
+  {
+   "id": "COMPANY_MISMATCH",
+   "weight": 25,
+   "title_ur": "Documents mein company ka naam alag hai",
+   "detail": "ZARQA-SAHRA TRADING L.L.C vs Zarqa-Sehra Construction Co."
+  },
+  {
+   "id": "SALARY_MISMATCH",
+   "weight": 20,
+   "title_ur": "Tankhwah mein farq",
+   "detail": "2500 AED vs 1500 AED"
+  },
+  {
+   "id": "JOB_MISMATCH",
+   "weight": 15,
+   "title_ur": "Naukri ka ohda (job) alag alag likha hai",
+   "detail": "heavy driver vs site engineer"
+  },
+  {
+   "id": "FREE_EMAIL",
+   "weight": 15,
+   "title_ur": "Official kaghaz par Gmail/Yahoo email",
+   "detail": "hr.zarqasahra.dxb@gmail.com"
+  },
+  {
+   "id": "PERSONAL_PAYMENT",
+   "weight": 20,
+   "title_ur": "Paise personal JazzCash/Easypaisa account par maange gaye",
+   "detail": "600000 PKR via JazzCash"
+  },
+  {
+   "id": "NO_OEP_LICENCE",
+   "weight": 15,
+   "title_ur": "Agent ka OEP license number maujood nahi",
+   "detail": "No licence number on any document"
+  },
+  {
+   "id": "FORGERY_SIGNS",
+   "weight": 10,
+   "title_ur": "Jaali hone ke nishaan",
+   "detail": "stamp missing; Free email domain (gmail.com) used for official communication"
+  },
+  {
+   "id": "AGENT_PRESSURE",
+   "weight": 20,
+   "title_ur": "Agent ki baaton mein fraud ke pattern",
+   "detail": "Urgency: \"Sirf 2 seats baqi hain, jaldi karein\"; Advance payment: \"Poori payment advance hogi\"; Guaranteed visa: \"100% guaranteed visa, koi interview nahi\"; Payment to personal account: \"Agent: JazzCash: 0300-1234567 (Imran Ali)\"; No office address: \"Office abhi shift ho raha hai\""
+  },
+  {
+   "id": "UNFAIR_TERMS",
+   "weight": 15,
+   "title_ur": "Contract mein nainsafi wali shartein",
+   "detail": "Worker is asked to pay visa fee; Worker pays all visa, ticket, and medical charges in advance; Employer keeps passport for safe custody; 12 working hours per day, 6 days per week; Overtime: Not applicable"
+  }
  ]
 }
